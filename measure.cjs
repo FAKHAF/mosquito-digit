@@ -1,0 +1,4 @@
+// Counts used in the caption and video. node measure.cjs 0|1   (0 = before school, 1 = after)
+const B=require('./brain.js'),L=require('./brains.js'),w=+process.argv[2],m0=L.loadBrain(0),m=L.loadBrain(w),r=B.rng(2026);
+let n=0,f=0,c=[],rf=0,same=0,tot=0;while(tot<200){const x=B.toCells(B.draw(3,r));tot++;if(B.run(m0,x).best!==3||B.run(m,x).best!==3)continue;n++;const d=B.mosquito(m,x,3,8,12);if(B.run(m,B.addDots(x,d)).best===8){f++;c.push(d.length)}if(B.run(m,B.addDots(x,B.randomDots(x,5,r))).best!==3)rf++;if(w){const o=B.mosquito(m0,x,3,8,12);if(B.run(m,B.addDots(x,o)).best!==3)same++}}
+c.sort((a,b)=>a-b);console.log(w?'AFTER':'BEFORE','exam/1000',B.exam(m),'| threes tested',n,'| new dots chosen for this brain, read as 8:',f,'median',c[c.length>>1],'min',c[0],'max',c.at(-1),'| 5 random dots, wrong:',rf,w?'| old dots from first brain, wrong: '+same:'');
